@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Gold Garage Estética Automotiva — Vila Butantã, São Paulo</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wall:#100d09;
+    --wall-2:#1a1510;
+    --wall-3:#0a0806;
+    --bone:#f2ecdd;
+    --bone-dim:#a79c88;
+    --bone-faint:#6f6450;
+    --gold:#d9a441;
+    --light:#fff6e0;
+    --ink:#14100b;
+    --expo:cubic-bezier(0.16,1,0.3,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{background:var(--wall)}
+  body{
+    font-family:'Manrope',sans-serif;color:var(--bone);
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block}
+
+  /* ============ HERO SHELL ============ */
+  .hero{
+    position:relative;
+    display:flex;flex-direction:column;
+    min-height:100svh;
+    overflow:hidden;
+    background:
+      radial-gradient(120% 60% at 50% 0%, #181209 0%, var(--wall) 55%),
+      var(--wall);
+  }
+
+  /* ============ TOPBAR ============ */
+  .topbar{
+    position:absolute;top:0;left:0;right:0;z-index:30;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:16px 18px;
+  }
+  .brand{display:flex;align-items:center}
+  .brand svg{height:30px;width:auto;display:block}
+  .cta{
+    background:var(--bone);color:var(--ink);
+    font-weight:600;font-size:14.5px;letter-spacing:.01em;
+    padding:12px 18px;border-radius:3px;
+    position:relative;overflow:hidden;
+    transition:transform .35s var(--expo);
+  }
+  .cta:hover{transform:translateY(-2px)}
+  .cta::after{
+    content:"";position:absolute;top:0;bottom:0;left:0;width:45%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);
+    transform:translateX(-180%) skewX(-12deg);
+  }
+  .cta.shine::after{transition:transform .9s var(--expo);transform:translateX(340%) skewX(-12deg)}
+
+  /* ============ WALL BLOCKS (mobile: contents flow) ============ */
+  .wall{display:contents}
+  .name-blk{order:1;padding:68px 20px 0;position:relative;z-index:6}
+  .name{
+    font-family:'Anton',sans-serif;font-weight:400;
+    font-size:clamp(88px,25.5vw,120px);
+    line-height:.88;letter-spacing:-.01em;text-transform:uppercase;
+    color:var(--bone);
+  }
+  .name .line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+  .name .line>span{display:inline-block;will-change:transform}
+  .name .indent{margin-left:34px}
+  .stage{order:2;margin-top:-28px}
+  .fact-blk{order:3;padding:14px 20px 2px;position:relative;z-index:6}
+  .fact{display:flex;align-items:baseline;gap:14px}
+  .fact-num{font-family:'Anton',sans-serif;font-size:38px;line-height:1;color:var(--bone);white-space:nowrap}
+  .fact-num .plus{color:var(--gold)}
+  .fact-label{font-size:13.5px;line-height:1.35;color:var(--bone-dim);max-width:170px}
+  .where{margin-top:8px;font-size:12.5px;color:var(--bone-faint)}
+  .laudo{order:4}
+  .notice{order:5}
+
+  /* ============ STAGE (photo + light) ============ */
+  .stage{
+    position:relative;flex:1 1 auto;min-height:368px;
+    overflow:hidden;background:#060504;
+  }
+  .stage .photo{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;object-position:50% 32%;
+  }
+  /* hand note over the photo corner */
+  .note-hand{
+    position:absolute;top:36px;right:16px;z-index:8;
+    font-family:'Caveat',cursive;font-weight:700;
+    font-size:27px;line-height:1.08;text-align:right;
+    color:var(--bone);transform:rotate(-3deg);
+    width:216px;
+    text-shadow:0 1px 14px rgba(0,0,0,.75),0 0 3px rgba(0,0,0,.8);
+  }
+  /* the light rig */
+  .rig-pos{position:absolute;left:0;right:0;top:50%;height:0;z-index:10}
+  .rig{position:relative;height:0;will-change:transform;cursor:grab;touch-action:none}
+  .rig:active{cursor:grabbing}
+  .rig::before{content:"";position:absolute;left:0;right:0;top:-24px;height:58px}
+  .sheen{
+    position:absolute;left:0;right:0;top:-46px;height:92px;
+    background:linear-gradient(to bottom,transparent,rgba(255,246,220,.14) 50%,transparent);
+    mix-blend-mode:screen;pointer-events:none;
+  }
+  .beam{
+    position:absolute;left:3%;right:3%;top:5px;height:96px;
+    background:linear-gradient(to bottom,rgba(255,246,220,.34),rgba(255,246,220,.05) 70%,transparent);
+    clip-path:polygon(1.5% 0,98.5% 0,100% 100%,0 100%);
+    mix-blend-mode:screen;pointer-events:none;
+  }
+  .bar-glow{
+    position:absolute;left:0;right:0;top:-16px;height:32px;
+    background:radial-gradient(55% 100% at 50% 50%,rgba(255,244,205,.5),transparent 70%);
+    mix-blend-mode:screen;pointer-events:none;
+  }
+  .bar-body{
+    position:absolute;left:4%;right:11%;top:-5px;height:10px;border-radius:5px;
+    background:
+      repeating-linear-gradient(to right,transparent 0 26px,rgba(20,16,11,.28) 26px 28px),
+      linear-gradient(#fffdf4,#e9e3cf);
+    box-shadow:0 0 22px rgba(255,244,205,.85),0 0 60px rgba(255,232,180,.35),0 2px 10px rgba(0,0,0,.45);
+  }
+  .handle{
+    position:absolute;right:11%;top:50%;transform:translate(50%,-50%);
+    width:34px;height:44px;border-radius:8px;
+    background:linear-gradient(#241c12,#171208);
+    border:1.5px solid var(--gold);
+    box-shadow:0 4px 14px rgba(0,0,0,.55);
+    display:flex;align-items:center;justify-content:center;gap:3px;
+  }
+  .handle i{display:block;width:2.5px;height:22px;border-radius:2px;background:rgba(242,236,221,.55)}
+  /* pins */
+  .pin{
+    position:absolute;z-index:12;width:34px;height:34px;margin:-17px 0 0 -17px;
+    border-radius:50%;border:1.5px solid rgba(217,164,65,.55);
+    background:rgba(10,8,6,.5);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:13px;color:rgba(242,236,221,.55);
+    pointer-events:none;
+    transition:background .4s var(--expo),border-color .4s var(--expo),color .4s var(--expo);
+  }
+  .pin.found{
+    background:rgba(217,164,65,.92);border-color:var(--gold);color:var(--ink);
+    box-shadow:0 0 0 5px rgba(217,164,65,.20),0 0 14px rgba(255,232,180,.40);
+  }
+  /* handwritten hint */
+  .hint{
+    position:absolute;z-index:11;right:58px;top:calc(50% - 78px);
+    font-family:'Caveat',cursive;font-weight:600;font-size:22px;
+    color:var(--bone);transform:rotate(-2deg);
+    text-shadow:0 1px 12px rgba(0,0,0,.8);
+    display:flex;flex-direction:column;align-items:flex-end;gap:0;
+    pointer-events:none;
+  }
+  .hint svg{margin-right:6px;filter:drop-shadow(0 1px 6px rgba(0,0,0,.7))}
+
+  /* ============ LAUDO ============ */
+  .laudo{
+    background:linear-gradient(var(--wall-2),var(--wall-3));
+    padding:20px 20px 14px;position:relative;z-index:6;
+  }
+  .laudo-title{
+    font-family:'Caveat',cursive;font-weight:700;font-size:27px;line-height:1;
+    color:var(--bone);margin-bottom:6px;
+  }
+  .laudo-title small{font-size:20px;color:var(--bone-dim)}
+  .laudo-grid{display:block}
+  .lrow{
+    display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:baseline;
+    padding:8px 0;border-top:1px solid rgba(242,236,221,.13);
+  }
+  .lrow-head{display:flex;align-items:center;gap:8px;font-weight:600;font-size:12.5px;color:var(--bone);white-space:nowrap}
+  .lrow-head i{
+    font-style:normal;font-family:'Anton',sans-serif;font-size:11px;
+    width:19px;height:19px;flex:0 0 19px;border-radius:50%;
+    border:1.5px solid rgba(217,164,65,.55);color:rgba(242,236,221,.55);
+    display:flex;align-items:center;justify-content:center;
+    transition:all .4s var(--expo);
+  }
+  .lrow.found .lrow-head i{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+  .lrow-find{font-size:13.5px;line-height:1.4;color:#cfc6b2;min-height:19px}
+  .lrow-find .txt{display:inline-block}
+  .lrow.pending .lrow-find{border-bottom:1px dotted rgba(242,236,221,.28)}
+  .laudo-close{
+    font-family:'Caveat',cursive;font-weight:700;font-size:23px;line-height:1.15;
+    color:var(--bone);margin-top:12px;
+  }
+  .laudo-fine{margin-top:8px;font-size:10.5px;line-height:1.45;color:var(--bone-faint);max-width:46ch}
+  .notice{
+    padding:10px 20px 16px;font-size:10px;line-height:1.5;color:var(--bone-faint);
+    background:var(--wall-3);
+  }
+
+  /* ============ DESKTOP ============ */
+  @media (min-width:1024px){
+    .hero{
+      display:grid;
+      grid-template-columns:minmax(440px,44%) 1fr;
+      grid-template-rows:100svh;
+    }
+    .wall{
+      display:flex;flex-direction:column;
+      grid-column:1;grid-row:1;
+      padding:104px 44px 0 56px;min-height:0;
+    }
+    .name-blk{order:0;padding:0}
+    .name{font-size:clamp(118px,10.2vw,148px)}
+    .name .indent{margin-left:48px}
+    .fact-blk{order:0;padding:34px 0 0}
+    .fact-num{font-size:46px}
+    .fact-label{font-size:14.5px;max-width:190px}
+    .where{font-size:13px}
+    .laudo{order:0;margin-top:auto;background:none;padding:26px 0 6px}
+    .notice{order:0;background:none;padding:8px 0 26px}
+    .stage{grid-column:2;grid-row:1;min-height:0;margin-top:0}
+    .stage .photo{object-position:50% 30%}
+    .topbar{padding:22px 28px}
+    .brand svg{height:34px}
+    .note-hand{font-size:36px;width:300px;top:88px;right:26px}
+    .hint{font-size:26px;right:112px}
+    .laudo-title{font-size:31px}
+    .laudo-title small{font-size:22px}
+  }
+</style>
+</head>
+<body>
+<main class="hero" id="top">
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Gold Garage Estética Automotiva">
+      <svg viewBox="0 0 64 44" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Carro sob a régua de luz">
+        <rect x="12" y="2" width="40" height="5" rx="2" fill="#d9a441"/>
+        <polygon points="20,8 44,8 56,30 8,30" fill="#d9a441" opacity="0.16"/>
+        <path d="M6 33 C11 32.4 14.5 31 17.5 26.6 C20.6 22 25.5 19.4 32 19.4 C38.6 19.4 43.4 22.2 46.8 26.8 C49.3 30.2 52.5 32.2 58 33 L58 35.4 L50.5 35.4 A5.4 5.4 0 0 0 39.9 35.4 L24.1 35.4 A5.4 5.4 0 0 0 13.5 35.4 L6 35.4 Z" fill="none" stroke="#d9a441" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="19" cy="35.4" r="3.4" fill="#100d09" stroke="#d9a441" stroke-width="2.8"/>
+        <circle cx="45" cy="35.4" r="3.4" fill="#100d09" stroke="#d9a441" stroke-width="2.8"/>
+      </svg>
+    </a>
+    <a class="cta" id="cta" href="https://wa.me/5511912275459?text=Oi%2C%20Giovanni!%20Vi%20a%20pr%C3%A9via%20do%20site%20da%20Gold%20Garage%20e%20quero%20pedir%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Pedir orçamento</a>
+  </header>
+
+  <div class="wall">
+    <div class="name-blk">
+      <h1 class="name">
+        <span class="line"><span>Gold</span></span>
+        <span class="line indent"><span>Garage</span></span>
+      </h1>
+    </div>
+
+    <div class="fact-blk">
+      <p class="fact">
+        <span class="fact-num"><span class="plus">+</span><span id="count">5.000</span></span>
+        <span class="fact-label">veículos cuidados na garagem</span>
+      </p>
+      <p class="where">Estética automotiva — Vila Butantã, São Paulo</p>
+    </div>
+
+    <section class="laudo" aria-label="Laudo de leitura da pintura">
+      <h2 class="laudo-title">Laudo de leitura <small>— o que a luz encontra</small></h2>
+      <div class="laudo-grid">
+        <div class="lrow found" data-row="1">
+          <span class="lrow-head"><i>1</i>Capô</span>
+          <span class="lrow-find"><span class="txt">swirls leves, visíveis só sob a régua</span></span>
+        </div>
+        <div class="lrow pending" data-row="2">
+          <span class="lrow-head"><i>2</i>Capô e lateral</span>
+          <span class="lrow-find"><span class="txt">holograma de polimento antigo</span></span>
+        </div>
+        <div class="lrow pending" data-row="3">
+          <span class="lrow-head"><i>3</i>Lateral</span>
+          <span class="lrow-find"><span class="txt">contaminação férrea na pintura</span></span>
+        </div>
+      </div>
+      <p class="laudo-close" id="laudoClose">É assim que ele lê um carro antes de passar preço.</p>
+      <p class="laudo-fine">Leitura de demonstração, feita sobre a foto. A de verdade, o Giovanni faz na garagem, carro por carro.</p>
+    </section>
+
+    <p class="notice">Conceito de prévia não oficial, feito pelo Amity Luna Studio. Não é o site oficial da Gold Garage.</p>
+  </div>
+
+  <figure class="stage" id="stage" aria-label="Audi TT na garagem da Gold Garage, sob as barras de LED">
+    <img class="photo" src="foto-hero-v4.webp" alt="Audi TT cinza dentro da garagem da Gold Garage, com a moldura de placa da casa e as barras de LED do teto refletidas no capô" width="1200" height="1600">
+    <p class="note-hand">a pintura só conta a verdade sob a luz</p>
+
+    <div class="pin found" data-pin="1" style="left:30%;top:50%"><span>1</span></div>
+    <div class="pin" data-pin="2" style="left:56%;top:44%"><span>2</span></div>
+    <div class="pin" data-pin="3" style="left:84%;top:56%"><span>3</span></div>
+
+    <p class="hint" id="hint">
+      <span>arrasta a luz pelo capô</span>
+      <svg width="34" height="30" viewBox="0 0 34 30" fill="none" aria-hidden="true">
+        <path d="M4 3 C 14 20, 20 22, 27 24" stroke="#f2ecdd" stroke-width="2" stroke-linecap="round"/>
+        <path d="M21 19 L 27.5 24.5 L 19.5 27" stroke="#f2ecdd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </p>
+
+    <div class="rig-pos" id="rigPos">
+      <div class="rig" id="rig">
+        <div class="sheen"></div>
+        <div class="beam"></div>
+        <div class="bar-glow" id="barGlow"></div>
+        <div class="bar-body"></div>
+        <div class="handle" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </figure>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Draggable.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3/dist/lenis.min.js"></script>
+<script>
+(function(){
+  if(!window.gsap) return; // sem JS/CDN: a página nasce completa (régua no pin 1, laudo 1 escrito)
+  gsap.registerPlugin(CustomEase, Draggable);
+  CustomEase.create('expoOut','0.16,1,0.3,1');
+  if(window.Lenis){ try{ new Lenis({ lerp:.09, smoothWheel:true }); }catch(e){} }
+
+  var stage   = document.getElementById('stage');
+  var rigPos  = document.getElementById('rigPos');
+  var rig     = document.getElementById('rig');
+  var hint    = document.getElementById('hint');
+  var closeEl = document.getElementById('laudoClose');
+  var cta     = document.getElementById('cta');
+  var PINS    = [ {y:50}, {y:44}, {y:56} ];   // % da altura do palco
+  var BAND    = { top:30, bottom:68 };        // faixa do capô (%)
+  var found   = [ false, false, false ];
+  var interacted = false;
+
+  function stageH(){ return stage.getBoundingClientRect().height; }
+  function barPct(){ return BAND.top + (gsap.getProperty(rig,'y') / stageH()) * 100; }
+
+  /* ---------- estado inicial (pré-intro) ---------- */
+  rigPos.style.top = BAND.top + '%';
+  gsap.set(rig, { y: 0 });
+  gsap.set('.name .line > span', { yPercent: 112 });
+  gsap.set('.stage', { clipPath: 'inset(0 0 100% 0)' });
+  gsap.set('.note-hand', { opacity: 0, rotate: -7, y: 10 });
+  gsap.set('.topbar', { opacity: 0, y: -8 });
+  // laudo: linhas 2 e 3 nascem pendentes (txt oculto); a 1 é escrita pela varredura
+  var row1 = document.querySelector('.lrow[data-row="1"]');
+  row1.classList.remove('found'); row1.classList.add('pending');
+  gsap.set(row1.querySelector('.txt'), { clipPath: 'inset(0 100% 0 0)' });
+  document.querySelectorAll('.lrow[data-row="2"] .txt, .lrow[data-row="3"] .txt')
+    .forEach(function(t){ t.style.visibility = 'hidden'; });
+  gsap.set(closeEl, { opacity: 0, y: 8 });
+  gsap.set(hint, { opacity: 0 });
+
+  /* ---------- achados ---------- */
+  function ignite(i){
+    if(found[i]) return; found[i] = true;
+    var pin = document.querySelector('.pin[data-pin="' + (i+1) + '"]');
+    pin.classList.add('found');
+    gsap.fromTo(pin, { scale:.55 }, { scale:1, duration:.55, ease:'expoOut' });
+    var row = document.querySelector('.lrow[data-row="' + (i+1) + '"]');
+    row.classList.remove('pending'); row.classList.add('found');
+    var txt = row.querySelector('.txt');
+    txt.style.visibility = 'visible';
+    gsap.fromTo(txt, { clipPath:'inset(0 100% 0 0)' }, { clipPath:'inset(0 0% 0 0)', duration:.7, ease:'expoOut' });
+    if(found.every(Boolean)){
+      gsap.to(closeEl, { opacity:1, y:0, duration:.7, ease:'expoOut', delay:.25 });
+      cta.classList.add('shine');
+    }
+  }
+  function checkPins(onlyFirst){
+    var p = barPct();
+    PINS.forEach(function(pin, i){
+      if(onlyFirst && i > 0) return;
+      if(Math.abs(p - pin.y) <= 5.5) ignite(i);
+    });
+  }
+
+  /* ---------- intro ---------- */
+  var count = { v: 0 }, countEl = document.getElementById('count');
+  var intro = gsap.timeline({ defaults:{ ease:'expoOut' } });
+  intro
+    .to('.stage', { clipPath:'inset(0 0 0% 0)', duration:1.1 }, 0)
+    .to('.name .line > span', { yPercent:0, duration:1.05, stagger:.09 }, .15)
+    .to('.topbar', { opacity:1, y:0, duration:.7 }, .45)
+    .to(count, { v:5000, duration:1.6, ease:'expoOut',
+        onUpdate:function(){ countEl.textContent = Math.round(count.v).toLocaleString('pt-BR'); } }, .5)
+    .to('.note-hand', { opacity:1, rotate:-3, y:0, duration:.7 }, .85)
+    .to(rig, { y: function(){ return stageH() * .20; }, duration:1.6,
+        onUpdate: function(){ checkPins(true); },
+        onComplete: function(){ ignite(0); startNudge(); } }, .55)
+    .to(hint, { opacity:1, duration:.6 }, 1.5);
+
+  /* ---------- aceno em repouso (convite) ---------- */
+  var nudge = null;
+  function startNudge(){
+    if(interacted || nudge) return;
+    nudge = gsap.to(rig, { y:'+=9', duration:1.3, ease:'sine.inOut',
+      yoyo:true, repeat:-1, repeatDelay:3.2, delay:2.2 });
+  }
+  function stopNudge(){ if(nudge){ nudge.kill(); nudge = null; } }
+
+  /* ---------- arrasto ---------- */
+  Draggable.create(rig, {
+    type: 'y',
+    bounds: { minY: 0, maxY: function(){ return stageH() * (BAND.bottom - BAND.top) / 100; } },
+    inertia: false,
+    cursor: 'grab', activeCursor: 'grabbing',
+    onDragStart: function(){
+      interacted = true; stopNudge();
+      if(intro.isActive()){ intro.progress(1); }
+      gsap.to(hint, { opacity:0, duration:.35 });
+    },
+    onDrag: function(){ checkPins(false); }
+  });
+
+  /* ---------- respiro da luz (contínuo) ---------- */
+  gsap.to('#barGlow', { opacity:.55, duration:2.6, ease:'sine.inOut', yoyo:true, repeat:-1 });
+
+  addEventListener('resize', function(){ checkPins(false); });
+})();
+</script>
+</body>
+</html>
